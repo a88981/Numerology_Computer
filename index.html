@@ -1888,8 +1888,10 @@
     const startPrev = startMonth(pyPrev);
     const monthMap = [];
     for (let mm = 1; mm <= 12; mm++) {
+      // 流月公式永遠是 reduce(當年個人流年 + 西元月份),不管月份在起始月之前還是之後。
+      // py 欄位只用來做顏色分組(起始月之前算在上一流年週期尾段、起始月之後算在當前流年)。
       const py = (mm < startThis) ? pyPrev : pyThis;
-      monthMap.push({ m: mm, py, pm: reduce(py + mm), isStart: (mm === startThis) });
+      monthMap.push({ m: mm, py, pm: reduce(pyThis + mm), isStart: (mm === startThis) });
     }
     const p1Steps = reduceWithSteps(rm + rd);
     const p2Steps = reduceWithSteps(rd + ry);
